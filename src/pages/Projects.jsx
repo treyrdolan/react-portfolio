@@ -1,3 +1,5 @@
+import ProjectCard from "../components/ProjectCard";
+
 const projects = [
   {
     title: "Cash Register App",
@@ -23,18 +25,13 @@ export default function Projects() {
   return (
     <section className="stack">
       <h1>Projects</h1>
+
       <div className="grid">
-        {projects.map((p) => (
-          <article key={p.title} className="card">
-            <h2 className="card__title">{p.title}</h2>
-            <p>{p.description}</p>
-            <div className="tags">
-              {p.tags.map((t) => (
-                <span key={t} className="tag">{t}</span>
-              ))}
-            </div>
-            <a className="card__link" href={p.link}>View</a>
-          </article>
+        {projects.map(project => (
+          <ProjectCard
+            key={project.title}
+            {...project}
+          />
         ))}
       </div>
     </section>
